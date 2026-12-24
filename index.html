@@ -1,0 +1,1085 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Freweb IN | Professional Services</title>
+
+<style>
+:root{
+  --green:#315b45;
+  --dark:#19251e;
+  --muted:#78827a;
+  --bg:#f7f8f6;
+  --line:#e8ebe7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--dark);background:white;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  height:72px;padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:white;z-index:20;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--green)}
+nav{display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;color:#4d5951;font-size:14px}
+.primary,.cart-btn{
+  background:var(--green);color:white;border:0;
+  border-radius:9px;padding:12px 18px;font-weight:650;
+}
+.cart-btn{white-space:nowrap}
+.hero{
+  padding:85px 6%;text-align:center;background:#f5f7f4;
+}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:2px;
+  font-size:11px;font-weight:800;color:var(--green);
+}
+.hero h1{
+  font-size:clamp(36px,6vw,65px);
+  letter-spacing:-2.5px;line-height:1.13;
+  max-width:800px;margin:20px auto;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+  max-width:570px;margin:0 auto 25px;
+  color:var(--muted);line-height:1.8;
+}
+.section{padding:65px 6%}
+.heading{margin-bottom:27px}
+.heading h2{font-size:30px;letter-spacing:-1px;margin-top:9px}
+.heading p{font-size:14px;color:var(--muted);margin-top:8px}
+.controls{display:flex;gap:12px;margin-bottom:28px}
+.controls input,.controls select{
+  padding:13px;border:1px solid var(--line);
+  border-radius:9px;background:white;outline:none;
+}
+.controls input{flex:1;min-width:0}
+.grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px;
+}
+.service{
+  border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;background:white;transition:.2s;
+}
+.service:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #0000000a;
+}
+.service img{
+  width:100%;height:170px;object-fit:cover;
+  background:#eef1ed;display:block;
+}
+.service-content{padding:18px}
+.category{
+  color:var(--green);font-size:10px;
+  font-weight:800;text-transform:uppercase;letter-spacing:1px;
+}
+.service h3{font-size:17px;margin:9px 0}
+.description{
+  font-size:12px;color:var(--muted);
+  line-height:1.6;min-height:36px;
+}
+.price{font-size:20px;font-weight:800;margin:15px 0}
+.size-label{
+  display:block;font-size:12px;font-weight:700;margin-bottom:7px;
+}
+.size-select{
+  width:100%;padding:11px;border:1px solid var(--line);
+  border-radius:8px;background:white;margin-bottom:12px;
+}
+.add{
+  width:100%;padding:12px;background:var(--green);
+  color:white;border:0;border-radius:8px;font-weight:700;
+}
+.add:hover,.primary:hover{opacity:.88}
+.cart-section{background:var(--bg)}
+.cart-list{display:grid;gap:12px}
+.cart-item{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:16px;background:white;
+  border:1px solid var(--line);border-radius:10px;
+}
+.cart-item p{font-size:14px;font-weight:700}
+.cart-item small{color:var(--muted)}
+.cart-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cart-actions button{
+  padding:5px 10px;border:1px solid var(--line);
+  border-radius:6px;background:white;
+}
+.remove{color:#bc4444!important}
+.total{
+  display:flex;justify-content:space-between;
+  padding:22px 0;border-top:1px solid var(--line);
+  font-size:21px;font-weight:800;margin-top:20px;
+}
+.checkout-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:25px;
+}
+.panel{
+  border:1px solid var(--line);border-radius:14px;
+  padding:25px;background:white;
+}
+.panel h3{font-size:20px;margin-bottom:22px}
+.field{margin-bottom:17px}
+.field label{
+  display:block;font-size:13px;font-weight:700;margin-bottom:8px;
+}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px;border:1px solid var(--line);
+  border-radius:8px;outline:none;background:white;
+}
+.field textarea{min-height:90px}
+.notice{font-size:12px;color:var(--muted);line-height:1.7}
+.back-btn{
+  background:white;border:1px solid var(--line);
+  border-radius:8px;padding:10px 14px;
+  margin-bottom:18px;color:var(--dark);
+}
+.status{display:none;padding:15px;margin-top:15px;border-radius:9px}
+.success{display:block;background:#e9f5eb;color:#245c37}
+.error{display:block;background:#fff0ef;color:#a32e2e}
+.reviews{background:#f5f7f4;text-align:center}
+.review-card{
+  max-width:650px;margin:auto;padding:30px 22px;
+  background:white;border:1px solid var(--line);border-radius:14px;
+}
+.review-stars{font-size:23px;color:#d49b24;letter-spacing:3px;margin-bottom:15px}
+.review-text{font-size:17px;line-height:1.8;color:#39453d;min-height:70px}
+.review-name{font-weight:800;margin-top:18px}
+.review-controls{
+  display:flex;align-items:center;justify-content:center;
+  gap:18px;margin-top:20px;
+}
+.review-controls button{
+  border:1px solid var(--line);background:white;
+  border-radius:50%;width:38px;height:38px;font-size:20px;
+}
+.review-dots{display:flex;gap:7px}
+.review-dots button{
+  width:8px;height:8px;padding:0;border:0;
+  background:#cbd2cc;border-radius:50%;
+}
+.review-dots button.active{background:var(--green)}
+footer{
+  padding:35px 6%;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  color:var(--muted);font-size:13px;gap:15px;
+}
+[hidden]{display:none!important}
+#toast{
+  position:fixed;z-index:100;bottom:25px;left:50%;
+  transform:translateX(-50%);padding:15px 22px;
+  border-radius:10px;background:#245c37;color:white;
+  box-shadow:0 8px 30px #0002;font-size:14px;font-weight:650;
+  width:max-content;max-width:90%;text-align:center;
+}
+#toast.error-toast{background:#a32e2e}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  header{padding:0 4%;height:65px}
+  nav{gap:8px}
+  nav a{display:none}
+  .logo{font-size:19px}
+  .cart-btn{padding:10px 13px;font-size:13px}
+  .hero{padding:65px 5%}
+  .section{padding:45px 5%}
+  .grid{grid-template-columns:1fr}
+  .checkout-grid{grid-template-columns:1fr}
+  .controls{flex-wrap:wrap}
+  .controls select{width:100%}
+  .cart-item{align-items:flex-start;flex-direction:column}
+  .cart-actions{width:100%}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Freweb <span>IN.</span></div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <button class="cart-btn" id="cartButton" onclick="openCart()">
+      View Cart (<span id="count">0</span>)
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Professional Freelancing Services</div>
+  <h1>Everything you need.<br><span>One creative studio.</span></h1>
+  <p>
+    From design and development to digital solutions,
+    explore our services and book your project easily.
+  </p>
+  <button class="primary" onclick="goTo('services')">
+    Explore Services →
+  </button>
+</section>
+
+<section class="section" id="services">
+  <div class="heading">
+    <div class="eyebrow">Our expertise</div>
+    <h2>Explore our services</h2>
+    <p>Select your preferred service and project size to see its price.</p>
+  </div>
+
+  <div class="controls">
+    <input id="search" placeholder="Search services..." oninput="renderServices()">
+    <select id="filter" onchange="renderServices()">
+      <option value="all">All categories</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- CUSTOM REQUIREMENT FORM -->
+<section class="section" id="requirementForm" hidden>
+  <button class="back-btn" onclick="closeRequirement()">← Back to services</button>
+
+  <div class="heading">
+    <div class="eyebrow">Custom requirement</div>
+    <h2>Can't find your service?</h2>
+    <p>Tell us what you need. We will review your requirement.</p>
+  </div>
+
+  <div class="panel" style="max-width:600px">
+    <form id="customRequirementForm">
+      <div class="field">
+        <label>Mobile number *</label>
+        <input id="requirementPhone" type="tel"
+          required maxlength="20" placeholder="Enter your mobile number">
+      </div>
+
+      <div class="field">
+        <label>What I cannot find? *</label>
+        <textarea id="requirementText" required maxlength="1500"
+          placeholder="Describe the service you are looking for..."></textarea>
+      </div>
+
+      <button class="primary" id="requirementSubmit" type="submit">
+        Send Requirement on WhatsApp →
+      </button>
+
+      <div id="requirementStatus" class="status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="section cart-section" id="cart" hidden>
+  <button class="back-btn" onclick="closeCart()">← Back to services</button>
+
+  <div class="heading">
+    <div class="eyebrow">Your selection</div>
+    <h2>Your shopping cart</h2>
+    <p>Review, update or remove services before booking.</p>
+  </div>
+
+  <div class="cart-list" id="cartList"></div>
+
+  <div class="total">
+    <span>Total</span>
+    <span id="total">₹0</span>
+  </div>
+
+  <button class="primary" id="continueButton" onclick="openCheckout()">
+    Continue to booking →
+  </button>
+</section>
+
+<!-- CUSTOMER BOOKING FORM -->
+<section class="section" id="checkout" hidden>
+  <button class="back-btn" onclick="openCart()">← Back to cart</button>
+
+  <div class="heading">
+    <div class="eyebrow">Final step</div>
+    <h2>Customer booking information</h2>
+    <p>Enter your contact information to prepare your WhatsApp order.</p>
+  </div>
+
+  <div class="checkout-grid">
+    <div class="panel">
+      <h3>Customer details</h3>
+
+      <form id="bookingForm">
+        <div class="field">
+          <label>Full name *</label>
+          <input id="name" required maxlength="100" placeholder="Your name">
+        </div>
+
+        <div class="field">
+          <label>Phone number *</label>
+          <input id="phone" type="tel" required maxlength="20" placeholder="+91">
+        </div>
+
+        <div class="field">
+          <label>Email address *</label>
+          <input id="email" type="email" required maxlength="150" placeholder="you@example.com">
+        </div>
+
+        <div class="field">
+          <label>Payment preference *</label>
+          <select id="payment" required>
+            <option value="">Select payment preference</option>
+            <option>Freweb IN Card</option>
+            <option>Debit Card</option>
+            <option>Credit Card</option>
+            <option>Asking Someone for Payment</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Project requirements</label>
+          <textarea id="notes" maxlength="1500" placeholder="Describe your project..."></textarea>
+        </div>
+
+        <button class="primary" id="submit" type="submit" style="width:100%">
+          Place Order on WhatsApp →
+        </button>
+
+        <p class="notice" style="margin-top:12px">
+          This button opens WhatsApp with your order details.
+          Review the message and tap Send in WhatsApp to submit your order.
+          No card details or online payments are collected here.
+        </p>
+
+        <div id="status" class="status" role="status"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>Your order summary</h3>
+      <div id="summary"></div>
+      <div class="total">
+        <span>Total</span>
+        <span id="summaryTotal">₹0</span>
+      </div>
+      <p class="notice">
+        Services requiring a separate quotation will be confirmed separately.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews" id="reviews">
+  <div class="heading">
+    <div class="eyebrow">Customer feedback</div>
+    <h2>What customers say</h2>
+    <p>Reviews and experiences.</p>
+  </div>
+
+  <div class="review-card">
+    <div class="review-stars" id="reviewStars">★★★★★</div>
+    <p class="review-text" id="reviewText"></p>
+    <p class="review-name" id="reviewName"></p>
+
+    <div class="review-controls">
+      <button onclick="changeReview(-1)" aria-label="Previous review">‹</button>
+      <div class="review-dots" id="reviewDots"></div>
+      <button onclick="changeReview(1)" aria-label="Next review">›</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Freweb <span>IN.</span></div>
+  <p>Professional services. Simple booking.</p>
+  <p>© <span id="year"></span> Freweb IN</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+
+// ==========================================
+// WHATSAPP SETTINGS
+// ==========================================
+
+const WHATSAPP_NUMBER = "916354141576";
+
+// ==========================================
+// SERVICE DATABASE
+// ==========================================
+
+const services = [
+
+{id:1,name:"Logo Design",category:"Graphic Design",price:50,description:"Creative and professional brand identity.",image:"https://images.unsplash.com/photo-1626785774573-4b799315345d?w=700"},
+
+{id:2,name:"VFX Adding",category:"Video & Visual Effects",options:[{name:"Small",price:1999},{name:"Big",price:5999}],description:"Visual effects for your video projects.",image:"https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700"},
+
+{id:3,name:"Website Design",category:"Web Services",price:3000,description:"Professional website design.",image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"},
+
+{id:4,name:"Product Page Design",category:"Web Services",price:400,description:"Beautiful product pages for your business.",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"},
+
+{id:5,name:"Portfolio Design",category:"Web Services",price:999,description:"Showcase your work professionally.",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"},
+
+{id:6,name:"CGI Adding in Photo",category:"Graphic Design",price:499,description:"Add computer-generated elements to photographs.",image:"https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=700"},
+
+{id:7,name:"Website Testing",category:"Testing",price:1000,description:"Website functionality and quality testing.",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"},
+
+{id:8,name:"Game Testing",category:"Testing",price:1009,description:"Game functionality and experience testing.",image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700"},
+
+{id:9,name:"Interior Design",category:"Design",options:[{name:"Small",price:10000},{name:"Big",price:30000},{name:"Mansion Size",price:100000}],description:"Interior design planning and concepts.",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"},
+
+{id:10,name:"Ebook PDF Generating",category:"Documents",price:1999,description:"Create and format professional ebook PDFs.",image:"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700"},
+
+{id:11,name:"GSTIN Getting",category:"Business Services",price:1948,description:"GST registration assistance. Applicable eligibility and official requirements apply.",image:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700"},
+
+{id:12,name:"GST Surrendering",category:"Business Services",price:1000,description:"Assistance with GST cancellation procedures.",image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700"},
+
+{id:13,name:"Tax Monthly Reminder",category:"Business Services",price:900,description:"Monthly tax deadline reminders.",image:"https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=700"},
+
+{id:14,name:"Code Writing",category:"Development",options:[{name:"Small",price:999},{name:"Medium",price:2900},{name:"Large",price:4000}],description:"Custom programming and code development.",image:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700"},
+
+{id:15,name:"Counselling",category:"Consultation",price:100,description:"General guidance and consultation. Specify the subject before booking.",image:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700"},
+
+{id:16,name:"Image Editing",category:"Graphic Design",price:399,description:"Professional photo and image editing.",image:"https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=700"},
+
+{id:17,name:"Attendance Filling",category:"Data Services",options:[{name:"Daily",price:9},{name:"Monthly",price:199},{name:"Annually",contact:true}],description:"Attendance record entry and management.",image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700"},
+
+{id:18,name:"Translation Service",category:"Writing",options:[{name:"Small",price:200},{name:"Big",price:400}],description:"Translation assistance for your content.",image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"},
+
+{id:19,name:"AI Integration",category:"Technology",price:5999,description:"AI integration for eligible digital projects.",image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700"},
+
+{id:20,name:"Health Document Checking",category:"Documentation",price:100,description:"Organizing and checking health documents. Not a medical diagnosis or substitute for a clinician.",image:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=700"},
+
+{id:21,name:"Google Business Listing",category:"Digital Marketing",price:299,description:"Google Business Profile setup assistance.",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"},
+
+{id:22,name:"Schedule Making Monthly",category:"Management",price:50,description:"Monthly scheduling and planning.",image:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=700"},
+
+{id:23,name:"Data Entry",category:"Data Services",options:[{name:"Small - Per Month",price:4999},{name:"Big - Per Month",price:11999}],description:"Organized data entry and management.",image:"https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700"},
+
+{id:24,name:"Video Making",category:"Video & Audio",price:1947,description:"Video creation and production.",image:"https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=700"},
+
+{id:25,name:"Songmaking",category:"Music Production",price:1999,description:"Song production and arrangement.",image:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700"},
+
+{id:26,name:"Song Writing",category:"Music Production",price:1839,description:"Original songwriting assistance.",image:"https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=700"},
+
+{id:27,name:"Music Making",category:"Music Production",price:2890,description:"Music composition and production.",image:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=700"},
+
+{id:28,name:"Studio Needs Combo",category:"Special Packages",price:6100,description:"Songwriting + Music Making + Songmaking package.",image:"https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=700"},
+
+{id:29,name:"SEO Optimisation",category:"Digital Marketing",options:[{name:"Small",price:21000},{name:"Big",price:44000}],description:"Search engine optimization services.",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"},
+
+{id:30,name:"Quiz Making PDF",category:"Documents",price:1999,description:"Prepare organized quiz PDFs.",image:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700"},
+
+{id:31,name:"Product Design",category:"Design",price:1999,description:"Product concepts and design work.",image:"https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=700"},
+
+{id:32,name:"Company Legal Settings",category:"Business Services",price:999,extra:"Plus applicable registration and government fees.",description:"Administrative company setup assistance. Legal professional services are separate.",image:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700"},
+
+{id:33,name:"Document Scanning",category:"Documents",price:1999,description:"Document scanning and digital organization.",image:"https://images.unsplash.com/photo-1568234928966-359c35dd8327?w=700"},
+
+{id:34,name:"Task Management",category:"Management",price:900,extra:"Price per month.",description:"Monthly task organization and management.",image:"https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=700"},
+
+{id:35,name:"3D Video Making",category:"Video & Visual Effects",price:4999,description:"3D video creation for your project.",image:"https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700"},
+
+{id:36,name:"Presentation Making",category:"Documents",price:999,description:"Professional presentation creation.",image:"https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?w=700"},
+
+{id:37,name:"Software Making",category:"Development",options:[{name:"Personal Use",price:2999},{name:"Shop Use",price:3799},{name:"Corporate Use",price:4393}],description:"Software development for personal, shop or corporate use.",image:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=700"}
+
+];
+
+// ==========================================
+// CART
+// ==========================================
+
+let cart=[];
+
+function money(n){
+  return "₹"+Number(n).toLocaleString("en-IN");
+}
+
+function getSelectedOption(service){
+  const select=document.getElementById("size-"+service.id);
+  if(!service.options)return null;
+  return service.options[Number(select.value)];
+}
+
+function addToCart(id){
+  const service=services.find(s=>s.id===id);
+  const option=getSelectedOption(service);
+  const key=String(id)+"-"+(option?option.name:"standard");
+  const existing=cart.find(x=>x.key===key);
+
+  if(existing){
+    existing.quantity++;
+  }else{
+    cart.push({
+      key,id,name:service.name,
+      size:option?option.name:"",
+      price:option?option.price:service.price,
+      contact:option?!!option.contact:false,
+      extra:service.extra||"",
+      quantity:1
+    });
+  }
+
+  updateCart();
+  showToast(service.name+" added to your cart.");
+}
+
+function updateQuantity(key,change){
+  const item=cart.find(x=>x.key===key);
+  if(!item)return;
+
+  item.quantity+=change;
+
+  if(item.quantity<=0){
+    cart=cart.filter(x=>x.key!==key);
+  }
+
+  updateCart();
+}
+
+function removeItem(key){
+  cart=cart.filter(x=>x.key!==key);
+  updateCart();
+  showToast("Service removed from cart.");
+}
+
+function totalAmount(){
+  return cart.reduce((sum,x)=>sum+(x.contact?0:x.price*x.quantity),0);
+}
+
+// ==========================================
+// SERVICE DISPLAY AND SEARCH
+// ==========================================
+
+function setupFilters(){
+  const select=document.getElementById("filter");
+
+  [...new Set(services.map(x=>x.category))].forEach(category=>{
+    const option=document.createElement("option");
+    option.value=category;
+    option.textContent=category;
+    select.appendChild(option);
+  });
+}
+
+function renderServices(){
+  const search=document.getElementById("search").value.toLowerCase().trim();
+  const category=document.getElementById("filter").value;
+
+  const filtered=services.filter(s=>
+    (s.name+" "+s.description+" "+s.category).toLowerCase().includes(search)&&
+    (category==="all"||category===s.category)
+  );
+
+  const grid=document.getElementById("grid");
+  grid.replaceChildren();
+
+  filtered.forEach(service=>{
+    const card=document.createElement("article");
+    card.className="service";
+
+    const img=document.createElement("img");
+    img.src=service.image;
+    img.alt=service.name;
+    img.loading="lazy";
+    img.onerror=()=>{img.style.display="none";};
+
+    const content=document.createElement("div");
+    content.className="service-content";
+
+    const categoryText=document.createElement("div");
+    categoryText.className="category";
+    categoryText.textContent=service.category;
+
+    const title=document.createElement("h3");
+    title.textContent=service.name;
+
+    const description=document.createElement("p");
+    description.className="description";
+    description.textContent=service.description;
+
+    content.append(categoryText,title,description);
+
+    if(service.options){
+      const label=document.createElement("label");
+      label.className="size-label";
+      label.textContent="Select project size";
+
+      const select=document.createElement("select");
+      select.className="size-select";
+      select.id="size-"+service.id;
+
+      service.options.forEach((opt,index)=>{
+        const option=document.createElement("option");
+        option.value=index;
+        option.textContent=opt.name+" — "+
+          (opt.contact?"Contact for price":money(opt.price));
+        select.appendChild(option);
+      });
+
+      const price=document.createElement("div");
+      price.className="price";
+
+      function updatePrice(){
+        const opt=service.options[Number(select.value)];
+        price.textContent=opt.contact?"Contact for price":money(opt.price);
+      }
+
+      select.addEventListener("change",updatePrice);
+      updatePrice();
+
+      content.append(label,select,price);
+    }else{
+      const price=document.createElement("div");
+      price.className="price";
+      price.textContent=money(service.price);
+      content.appendChild(price);
+    }
+
+    if(service.extra){
+      const extra=document.createElement("p");
+      extra.className="notice";
+      extra.textContent=service.extra;
+      content.appendChild(extra);
+    }
+
+    const button=document.createElement("button");
+    button.className="add";
+    button.textContent="Add to cart +";
+    button.onclick=()=>addToCart(service.id);
+
+    content.appendChild(button);
+    card.append(img,content);
+    grid.appendChild(card);
+  });
+
+  if(filtered.length===0){
+    const empty=document.createElement("div");
+    empty.style.gridColumn="1 / -1";
+    empty.style.padding="25px";
+    empty.style.textAlign="center";
+    empty.style.border="1px solid var(--line)";
+    empty.style.borderRadius="12px";
+
+    const message=document.createElement("h3");
+    message.textContent="Can't find what you're looking for?";
+
+    const description=document.createElement("p");
+    description.textContent="Send us your requirement and tell us which service you need.";
+    description.style.margin="12px 0";
+    description.style.color="var(--muted)";
+
+    const button=document.createElement("button");
+    button.className="primary";
+    button.textContent="Send Requirement";
+    button.onclick=openRequirement;
+
+    empty.append(message,description,button);
+    grid.appendChild(empty);
+  }
+}
+
+// ==========================================
+// CART DISPLAY
+// ==========================================
+
+function updateCart(){
+  const list=document.getElementById("cartList");
+  list.replaceChildren();
+
+  if(cart.length===0){
+    const empty=document.createElement("p");
+    empty.textContent="Your cart is empty. Explore our services and add a service!";
+    empty.className="notice";
+    list.appendChild(empty);
+  }
+
+  cart.forEach(item=>{
+    const row=document.createElement("div");
+    row.className="cart-item";
+
+    const details=document.createElement("div");
+
+    const name=document.createElement("p");
+    name.textContent=item.name+(item.size?" ("+item.size+")":"");
+
+    const small=document.createElement("small");
+    small.textContent=item.contact?"Price to be discussed":money(item.price)+" each";
+
+    details.append(name,small);
+
+    const actions=document.createElement("div");
+    actions.className="cart-actions";
+
+    const minus=document.createElement("button");
+    minus.textContent="−";
+    minus.setAttribute("aria-label","Decrease quantity");
+    minus.onclick=()=>updateQuantity(item.key,-1);
+
+    const quantity=document.createElement("span");
+    quantity.textContent=item.quantity;
+
+    const plus=document.createElement("button");
+    plus.textContent="+";
+    plus.setAttribute("aria-label","Increase quantity");
+    plus.onclick=()=>updateQuantity(item.key,1);
+
+    const subtotal=document.createElement("strong");
+    subtotal.textContent=item.contact?"Contact":money(item.price*item.quantity);
+
+    const remove=document.createElement("button");
+    remove.className="remove";
+    remove.textContent="Delete";
+    remove.onclick=()=>removeItem(item.key);
+
+    actions.append(minus,quantity,plus,subtotal,remove);
+    row.append(details,actions);
+    list.appendChild(row);
+  });
+
+  const total=money(totalAmount());
+  document.getElementById("total").textContent=total;
+  document.getElementById("summaryTotal").textContent=total;
+
+  const count=cart.reduce((sum,x)=>sum+x.quantity,0);
+  document.getElementById("count").textContent=count;
+
+  document.getElementById("continueButton").hidden=cart.length===0;
+
+  const summary=document.getElementById("summary");
+  summary.replaceChildren();
+
+  cart.forEach(item=>{
+    const p=document.createElement("p");
+    p.style.fontSize="13px";
+    p.style.marginBottom="12px";
+    p.textContent=
+      item.name+
+      (item.size?" ("+item.size+")":"")+
+      " × "+item.quantity+" — "+
+      (item.contact?"Contact for price":money(item.price*item.quantity));
+    summary.appendChild(p);
+  });
+
+  if(cart.some(x=>x.contact)){
+    const note=document.createElement("p");
+    note.className="notice";
+    note.textContent="Your total excludes services requiring a separate quotation.";
+    summary.appendChild(note);
+  }
+}
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
+function openCart(){
+  document.getElementById("checkout").hidden=true;
+  document.getElementById("requirementForm").hidden=true;
+  document.getElementById("cart").hidden=false;
+  updateCart();
+  document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+}
+
+function closeCart(){
+  document.getElementById("cart").hidden=true;
+  document.getElementById("services").scrollIntoView({behavior:"smooth"});
+}
+
+function openCheckout(){
+  if(cart.length===0){
+    showToast("Please add a service to your cart first.",true);
+    return;
+  }
+
+  document.getElementById("cart").hidden=true;
+  document.getElementById("requirementForm").hidden=true;
+  document.getElementById("checkout").hidden=false;
+  updateCart();
+  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function goTo(id){
+  if(id==="cart"){openCart();return;}
+  if(id==="checkout"){openCheckout();return;}
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+// ==========================================
+// TOAST NOTIFICATION
+// ==========================================
+
+let toastTimer;
+
+function showToast(message,isError=false){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;
+  toast.className=isError?"error-toast":"";
+  toast.hidden=false;
+
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{
+    toast.hidden=true;
+  },4500);
+}
+
+// ==========================================
+// WHATSAPP LINK
+// ==========================================
+
+function openWhatsApp(message){
+  const url="https://wa.me/"+WHATSAPP_NUMBER+
+    "?text="+encodeURIComponent(message);
+
+  window.open(url,"_blank");
+}
+
+// ==========================================
+// CUSTOM REQUIREMENT FORM
+// ==========================================
+
+function openRequirement(){
+  document.getElementById("cart").hidden=true;
+  document.getElementById("checkout").hidden=true;
+  document.getElementById("requirementForm").hidden=false;
+
+  document.getElementById("requirementForm")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+function closeRequirement(){
+  document.getElementById("requirementForm").hidden=true;
+  document.getElementById("services")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("customRequirementForm")
+.addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const phone=document.getElementById("requirementPhone").value.trim();
+  const requirement=document.getElementById("requirementText").value.trim();
+  const status=document.getElementById("requirementStatus");
+  const button=document.getElementById("requirementSubmit");
+
+  if(!phone||!requirement){
+    status.textContent="Please enter your mobile number and requirement.";
+    status.className="status error";
+    return;
+  }
+
+  const message=
+`Hello Freweb IN!
+
+I cannot find the service I need on your website.
+
+CUSTOMER MOBILE NUMBER:
+${phone}
+
+MY REQUIREMENT:
+${requirement}
+
+Please review my requirement and let me know if you can provide this service.
+
+Thank you!`;
+
+  button.disabled=true;
+  button.textContent="Opening WhatsApp...";
+
+  try{
+    openWhatsApp(message);
+
+    status.textContent="WhatsApp opened. Please review your message and tap Send.";
+    status.className="status success";
+
+  }catch(error){
+    console.error(error);
+    status.textContent="Could not open WhatsApp. Please try again.";
+    status.className="status error";
+  }
+
+  button.disabled=false;
+  button.textContent="Send Requirement on WhatsApp →";
+});
+
+// ==========================================
+// REVIEWS SLIDER
+// ==========================================
+
+const reviews=[
+  {
+    name:"Akhilesh Shah",
+    stars:"★★★★★",
+    text:"bav j saras experience hato good"
+  },
+  {
+    name:"Amar Nathanani",
+    stars:"★★★★½",
+    text:"good service and quite appreciable. fast and polite staff did my work"
+  },
+  {
+    name:"Reeta Sharma",
+    stars:"★★★★☆",
+    text:"wow service people were polite with me and dome very faster. my cousin told me that it was beautiful but now lve experienced"
+  },
+  {
+    name:"Shailesh Khumman",
+    stars:"★★★★★",
+    text:"good service from nowday freelancing l will do here"
+  }
+];
+
+let reviewIndex=0;
+
+function renderReview(){
+  const review=reviews[reviewIndex];
+
+  document.getElementById("reviewStars").textContent=review.stars;
+  document.getElementById("reviewText").textContent=review.text;
+  document.getElementById("reviewName").textContent=review.name;
+
+  const dots=document.getElementById("reviewDots");
+  dots.replaceChildren();
+
+  reviews.forEach((item,index)=>{
+    const dot=document.createElement("button");
+    dot.setAttribute("aria-label","Show review "+(index+1));
+    dot.classList.toggle("active",index===reviewIndex);
+    dot.onclick=()=>{
+      reviewIndex=index;
+      renderReview();
+    };
+    dots.appendChild(dot);
+  });
+}
+
+function changeReview(direction){
+  reviewIndex=(reviewIndex+direction+reviews.length)%reviews.length;
+  renderReview();
+}
+
+let touchStartX=0;
+const reviewCard=document.querySelector(".review-card");
+
+reviewCard.addEventListener("touchstart",e=>{
+  touchStartX=e.changedTouches[0].screenX;
+},{passive:true});
+
+reviewCard.addEventListener("touchend",e=>{
+  const difference=e.changedTouches[0].screenX-touchStartX;
+  if(Math.abs(difference)>45){
+    changeReview(difference<0?1:-1);
+  }
+},{passive:true});
+
+// ==========================================
+// WHATSAPP ORDER SUBMISSION
+// ==========================================
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  if(cart.length===0){
+    showStatus("Please add at least one service.","error");
+    return;
+  }
+
+  const button=document.getElementById("submit");
+  button.disabled=true;
+  button.textContent="Opening WhatsApp...";
+
+  try{
+    const bookingId="FW-"+Date.now();
+
+    const orderDetails=cart.map(item=>
+      "• "+item.name+
+      (item.size?" ("+item.size+")":"")+
+      "\n  Quantity: "+item.quantity+
+      "\n  Price: "+(item.contact?"Contact for price":money(item.price))+
+      "\n  Subtotal: "+(item.contact?"Contact for price":money(item.price*item.quantity))
+    ).join("\n\n");
+
+    const message=
+`Hello Freweb IN!
+
+I would like to place an order.
+
+BOOKING ID:
+${bookingId}
+
+CUSTOMER DETAILS
+Name: ${document.getElementById("name").value.trim()}
+Mobile: ${document.getElementById("phone").value.trim()}
+Email: ${document.getElementById("email").value.trim()}
+
+ORDER DETAILS
+${orderDetails}
+
+TOTAL:
+${money(totalAmount())}
+
+PAYMENT PREFERENCE:
+${document.getElementById("payment").value}
+
+PROJECT REQUIREMENTS:
+${document.getElementById("notes").value.trim()||"Not provided"}
+
+Please confirm my order and share the next steps.
+
+Thank you!
+`;
+
+    openWhatsApp(message);
+
+    showStatus(
+      "WhatsApp opened. Review your order and tap Send in WhatsApp to submit it.",
+      "success"
+    );
+
+  }catch(error){
+    console.error("WhatsApp order error:",error);
+
+    showStatus("Could not open WhatsApp. Please try again.","error");
+  }
+
+  button.disabled=false;
+  button.textContent="Place Order on WhatsApp →";
+});
+
+// ==========================================
+// STATUS MESSAGE
+// ==========================================
+
+function showStatus(message,type){
+  const status=document.getElementById("status");
+  status.textContent=message;
+  status.className="status "+type;
+}
+
+// ==========================================
+// START
+// ==========================================
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+setupFilters();
+renderServices();
+updateCart();
+renderReview();
+
+</script>
+</body>
+</html>
